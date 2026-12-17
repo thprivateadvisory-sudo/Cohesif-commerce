@@ -1856,6 +1856,7 @@ p { color: var(--ink-3); line-height: 1.65; }
       .leasing-modal-header h2 { font-size: 19px; }
     }
 </style>
+  <script src="/cohesif-lien.js" defer></script>
 </head>
 <body id="top">
 
@@ -2482,7 +2483,7 @@ p { color: var(--ink-3); line-height: 1.65; }
       <h3 id="modalTitle">Parlons de votre projet.</h3>
       <p class="modal-subtitle">30 minutes. Sans engagement. Nous revenons vers vous sous 24h ouvrées avec un créneau.</p>
 
-      <form class="modal-form" id="contactForm" action="https://formspree.io/f/mzdnndna" method="POST" novalidate>
+      <form class="modal-form" id="contactForm" action="https://espace-groupe-cohesif.muddy-fog-dddb.workers.dev/api/public/lead" method="POST" novalidate>
         <input type="hidden" name="_subject" value="Nouvelle demande - Cohesif Commerce">
         <div class="form-group">
           <label for="cf-name">Nom complet *</label>
@@ -2969,12 +2970,8 @@ p { color: var(--ink-3); line-height: 1.65; }
   });
 
   // Soumission du formulaire → construit un mailto avec toutes les infos
-  // ==========================================================
-  // CONFIGURATION FORMSPREE
-  // Remplace YOUR_FORMSPREE_ENDPOINT par ton URL Formspree
-  // Ex : https://formspree.io/f/xabcdefg
-  // ==========================================================
-  const FORMSPREE_ENDPOINT = 'https://formspree.io/f/mzdnndna';
+  // Les demandes arrivent dans l'Espace Groupe Cohesif (pôle Commerce).
+  const FORMSPREE_ENDPOINT = 'https://espace-groupe-cohesif.muddy-fog-dddb.workers.dev/api/public/lead';
 
   if (contactForm) {
     contactForm.addEventListener('submit', async (e) => {
@@ -3225,7 +3222,8 @@ p { color: var(--ink-3); line-height: 1.65; }
         <p>Un conseiller Cohesif Leasing vous contactera<br>sous 24h ouvrées pour étudier votre dossier.</p>
       </div>
 
-      <form id="leasing-form" action="https://formspree.io/f/mzdnndna" method="POST" onsubmit="handleLeasingForm(event)">
+      <form id="leasing-form" action="https://espace-groupe-cohesif.muddy-fog-dddb.workers.dev/api/public/lead" method="POST" onsubmit="handleLeasingForm(event)">
+          <input type="hidden" name="pole" value="leasing">
         <input type="hidden" name="_subject" value="Demande de financement — Cohesif Leasing (via Commerce)"/>
         <input type="hidden" name="source" value="Cohesif Commerce · Popup Leasing"/>
         <input type="hidden" name="montant_projet" id="l-hidden-amount" value="20 000 €"/>
