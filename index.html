@@ -2450,9 +2450,6 @@ p { color: var(--ink-3); line-height: 1.65; }
         <h5>Suivre</h5>
         <ul>
           <li><a href="https://www.linkedin.com/company/cohesifpartners/" target="_blank" rel="noopener noreferrer" aria-label="Suivez Cohesif Commerce sur LinkedIn">LinkedIn</a></li>
-          <li><a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Suivez Cohesif Commerce sur Instagram">Instagram</a></li>
-          <li><a href="https://x.com/" target="_blank" rel="noopener noreferrer" aria-label="Suivez Cohesif Commerce sur X (Twitter)">Twitter / X</a></li>
-          <li><a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer" aria-label="Chaîne YouTube Cohesif Commerce">YouTube</a></li>
         </ul>
       </div>
     </div>
@@ -3344,11 +3341,14 @@ p { color: var(--ink-3); line-height: 1.65; }
     });
   }
 
-  // Afficher le bouton flottant après 5 secondes
-  setTimeout(function() {
+  // Afficher le bouton flottant une fois le premier écran passé (il masquait les boutons d'accueil)
+  (function() {
     var t = document.getElementById('leasing-trigger');
-    if (t) t.classList.add('show');
-  }, 5000);
+    if (!t) return;
+    function check() { t.classList.toggle('show', window.scrollY > window.innerHeight * 0.8); }
+    window.addEventListener('scroll', check, { passive: true });
+    check();
+  })();
 
   // Fermer avec Echap
   document.addEventListener('keydown', function(e) {
